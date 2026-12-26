@@ -27,13 +27,15 @@ Changelog:
 https://github.com/gerivanc/entropy-password-generator/blob/main/CHANGELOG.md
 Issue Report:
 https://github.com/gerivanc/entropy-password-generator/blob/main/.github/ISSUE_TEMPLATE/issue_template.md
-Version: 0.6.4
+Version: 0.6.6
 """
 
 import secrets
 import string
 import math
 import argparse
+
+VERSION = "0.6.6"
 
 # Character sets
 SPECIAL_CHARS = '!@#$%^&*()_+-=[]{}|;:,.<>?~`\\'
@@ -110,7 +112,7 @@ def print_header():
         "generator/blob/main/CHANGELOG.md\n"
         "Issue Report: https://github.com/gerivanc/entropy-password-"
         "generator/blob/main/.github/ISSUE_TEMPLATE/issue_template.md\n"
-        "Version: 0.6.4\n"
+        f"Version: {VERSION}\n"
         "----------------------------------------\n"
     )
     print(header)
@@ -250,6 +252,9 @@ def main():
                     "password generator."
     )
     parser.add_argument(
+        "--version", action="version", version=f"%(prog)s {VERSION}"
+    )
+    parser.add_argument(
         "--mode", type=int, choices=range(1, 21),
         help="Password generation mode (1 to 20, corresponding to predefined "
              "configurations)"
@@ -326,6 +331,7 @@ def main():
             print(f"Entropy: {entropy:.2f} bits")
     except ValueError as e:
         print(f"Error: {str(e)}")
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

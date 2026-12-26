@@ -1,6 +1,8 @@
 # Password Entropy Calculation
 ![Badge: Entropy Compliant](https://img.shields.io/badge/Entropy%20Compliant-Proton%C2%A9%20%26%20NIST-brightgreen)
 
+**Project version:** v0.6.6
+
 ---
 
 ## 🔍 Overview 
@@ -123,17 +125,17 @@ python3 entropy_password_generator/password_generator.py --mode 20
 ```
 ```
 Generated password: _N$q6xm,jE2Yt=7P{GAg?XS6~-RMn=]T}~?Qt_;k)5eW[k?UZH^6$Su*a7ARaNyj)X>^*FVtMw7;t\yNK.^_@DZpQ\\K,B}qKRZ}3&}Tp&QP^H>M]<4Fb(*Wn7%U42t%
-Entropy: 832.87 bits
+Entropy: 811.50 bits
 ```
 
 #### Block III (Custom Configuration)
 **Wi-Fi Password (15 chars, with ambiguous)**
 ```bash
-python3 entropy_password_generator/password_generator.py --length 15
+python3 entropy_password_generator/password_generator.py --length 15 --with-ambiguous
 ```
 ```
 Generated password: t3FoI^XNvyuZ{Ui
-Entropy: 98.57 bits
+Entropy: 97.62 bits
 ```
 
 **Cryptographic Key (128 chars, with ambiguous)**
@@ -169,7 +171,7 @@ The table below compares mobile authentication methods to EntroPy's passwords:
 | 4-Digit PIN | 13.3 bits | 10,000 | Very weak | < 1s | Not recommended |
 | 6-Digit PIN | 19.9 bits | 1,000,000 | Weak | 1–2 min | Temporary use |
 | 8-Character Alphanumeric | 59.5 bits | 8.4 × 10¹⁷ | Very good | Days | Professionals |
-| EntroPy Mode 11 (15 chars) | 97.62 bits | ~10²⁹ | Extremely high | Years | Sensitive data |
+| EntroPy Mode 11 (15 chars) | 95.10 bits | ~10²⁹ | Extremely high | Years | Sensitive data |
 
 ---
 

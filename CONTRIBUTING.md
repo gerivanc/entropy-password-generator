@@ -38,12 +38,13 @@ To contribute, set up a local development environment:
    ```
 4. **Install development tools** (optional, but recommended):
    ```bash
-   pip install flake8 black isort
+   pip install flake8 black isort pytest
    ```
    These tools help ensure code quality:
    - `flake8`: Linting to enforce PEP 8.
    - `black`: Automatic code formatting.
    - `isort`: Sorting imports.
+   - `pytest`: Running the automated test suite.
 
 ### 📢 2. Reporting Issues
 If you find a bug, have a feature request, or notice documentation that needs improvement:
@@ -116,10 +117,10 @@ Ensure your changes do not break existing functionality:
 - **Cross-Version Testing**:
   - Test with Python 3.8, 3.10, and 3.12 to ensure compatibility. Use tools like `tox` or a GitHub Actions matrix if available.
 - **Automated Tests**:
-  - Currently, the project does not include automated tests. If adding tests, use `pytest` and place them in a `tests/` directory. Example:
+  - The project includes an automated test suite in the `tests/` directory, run with `pytest`. Run it before opening a pull request, and place new tests in the same directory:
     ```bash
     pip install pytest
-    pytest tests/
+    python -m pytest tests/
     ```
   - Contributions that add test coverage are highly encouraged.
 - **Validation**:

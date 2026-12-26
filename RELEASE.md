@@ -1,10 +1,10 @@
-# Release to EntroPy Password Generator v0.6.4
+# Release to EntroPy Password Generator v0.6.6
 
-🔸 **Release Date:** August 07th, 2025
+🔸 **Release Date:** December 26th, 2026
 
 🔸 Released on 	2025/05/02 	
 
-🔸 Last updated 	2025/08/07 
+🔸 Last updated 	2026/12/26 
 
 - Publisher [gerivanc](https://github.com/gerivanc/)
 
@@ -17,14 +17,19 @@
 ---
 
 # 📋 Overview
-The **EntroPy Password Generator** v0.6.4 is now available on [Test PyPI](https://test.pypi.org/project/entropy-password-generator/) and [PyPI](https://pypi.org/project/entropy-password-generator/)! This release builds on the improvements from v0.6.4, adding a GitHub Actions badge to the project documentation to reflect the status of CI/CD workflows and updating the version references to v0.6.4. It continues to provide 20+ secure password generation modes, with entropies from 97.62 to 833.00 bits, exceeding Proton© and NIST standards.
+The **EntroPy Password Generator** v0.6.6 is now available on [Test PyPI](https://test.pypi.org/project/entropy-password-generator/) and [PyPI](https://pypi.org/project/entropy-password-generator/)! This release corrects the exit code returned when password generation fails and introduces an automated test suite. It also includes the corrections listed in the changelog as v0.6.5, which was not published on PyPI. It continues to provide 20+ secure password generation modes, with entropies from 95.10 to 833.00 bits, exceeding Proton© and NIST standards.
 
 ---
 
 # ✨ What's New
-- Updated version references in `README.md` from `0.6.3` to `0.6.4`. Updates to all layout structures and section titles. 
-- Adjusted layout styling and emoji use for better readability and visual identity.
-- Corrected anchor links in the Table of Contents that were not functioning due to emoji or formatting conflicts. 
+- **Exit code on failure:** the command line now exits with code `1` when validation fails (e.g., `--length 5`, or all character types disabled), so scripts can detect the error. Successful runs still exit with `0`. Contributed by Mario Belmonte in [#2](https://github.com/gerivanc/entropy-password-generator/pull/2).
+- **Automated tests:** new `tests/` folder, run by GitHub Actions on Python 3.8, 3.10, and 3.12. See "Running the Tests" in [README.md](https://github.com/gerivanc/entropy-password-generator/blob/main/README.md#-running-the-tests).
+- **`--version` option:** `entropy-password-generator --version` now shows the installed version.
+- **No external dependencies:** removed the unused `toml` requirement.
+- **Low-entropy warning (from v0.6.5):** the warning now shows the calculated entropy instead of the literal text `{entropy:.2f}`.
+- **Documentation:** corrected character set sizes and entropy values in `README.md` and `PASSWORDENTROPYCALCULATION.md`.
+
+> **Upgrade note:** scripts that call the generator with invalid options and relied on exit code `0` will now receive `1`.
 
 ---
 
@@ -77,7 +82,7 @@ To avoid conflicts with the system, install it in a virtual environment, such as
 The **EntroPy Password Generator** can be installed from the Python Package Index (PyPI) for the stable release or from the Test Python Package Index (Test PyPI) to test the latest development version. Follow the instructions below based on your needs.
 
 ## 🔧 Installation from PyPI (Stable Version)
-To install the latest stable version of the EntroPy Password Generator (version 0.6.4) from PyPI, run the following command:
+To install the latest stable version of the EntroPy Password Generator (version 0.6.6) from PyPI, run the following command:
 
 ```bash
 #!/bin/bash

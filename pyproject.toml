@@ -1,6 +1,6 @@
 [project]
 name = "entropy-password-generator"
-version = "0.6.4"
+version = "0.6.6"
 description = "A secure password generator with high entropy, compliant with Proton and NIST standards"
 authors = [{name = "Gerivan Costa dos Santos", email = "dean-grumbly-plop@duck.com"}]
 license = {text = "MIT"}
@@ -17,7 +17,7 @@ classifiers = [
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
 ]
-dependencies = ["toml"]
+dependencies = []
 
 [project.urls]
 Homepage = "https://github.com/gerivanc/entropy-password-generator"
