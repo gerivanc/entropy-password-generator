@@ -3,7 +3,7 @@ written in Python](https://drive.google.com/uc?export=download&id=19T8p_jzaaWGx9
 
 ---
 
-# 🔒 EntroPy Password Generator - A secure and customizable password generator written in Python (v0.6.5)
+# 🔒 EntroPy Password Generator - A secure and customizable password generator written in Python (v0.6.6)
 
 <div align="center">
   <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-FFC107?style=flat&logo=mit&logoColor=white" />
@@ -33,6 +33,7 @@ written in Python](https://drive.google.com/uc?export=download&id=19T8p_jzaaWGx9
 - [🖥️ Getting Started on Windows](#️-getting-started-on-windows)
 - [📊 Password Entropy Calculation](#-password-entropy-calculation)
 - [🛠️ Development](#️-development)
+- [🧪 Running the Tests](#-running-the-tests)
 - [📢 Reporting Issues](#-reporting-issues)
 - [🐞 Reporting Bugs](#-reporting-bugs)
 - [🛡️ Security - Reporting a Vulnerability](#️-security---reporting-a-vulnerability)
@@ -481,7 +482,7 @@ To avoid conflicts with the system, install it in a virtual environment, such as
 The **EntroPy Password Generator** can be installed from the Python Package Index (PyPI) for the stable release or from the Test Python Package Index (Test PyPI) to test the latest development version. Follow the instructions below based on your needs.
 
 ### 🔧 Installation from PyPI (Stable Version)
-To install the latest stable version of the EntroPy Password Generator (version 0.6.4) from PyPI, run the following command:
+To install the latest stable version of the EntroPy Password Generator (version 0.6.6) from PyPI, run the following command:
 
 ```bash
 #!/bin/bash
@@ -631,6 +632,95 @@ To contribute to the **EntroPy Password Generator**, follow the guidelines in [C
 python3 -m venv .venv
 source .venv/bin/activate
 pip install flake8 black isort pytest
+```
+
+---
+
+# 🧪 Running the Tests
+
+The [`tests/`](https://github.com/gerivanc/entropy-password-generator/tree/main/tests) folder contains the automated test suite. It confirms that passwords are generated according to the documented rules and that the command line reports failures correctly. The tests are only needed for development: they are not required to use the generator.
+
+## 📂 What Each File Tests
+
+| File | What it verifies |
+|------|------------------|
+| `tests/test_generate_password.py` | The `generate_password()` function: length, character types, exclusion of ambiguous characters, entropy of all 20 modes, and rejection of invalid parameters. |
+| `tests/test_cli.py` | The command line: all 20 modes, custom lengths, error messages, the low-entropy warning, and exit codes. |
+| `tests/test_cli_exit_code.py` | The exit code of the real script, run as a separate process. |
+| `tests/test_version.py` | The version number is the same in the code, `pyproject.toml`, and the documentation. |
+
+## ⚙️ Preparing the Environment
+
+Clone the repository, enter its root folder, and install `pytest` in a virtual environment.
+
+**Linux:**
+```bash
+git clone https://github.com/gerivanc/entropy-password-generator.git
+cd entropy-password-generator
+python3 -m venv .venv
+source .venv/bin/activate
+pip install pytest
+```
+
+**Windows (PowerShell):**
+```powershell
+git clone https://github.com/gerivanc/entropy-password-generator.git
+cd entropy-password-generator
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install pytest
+```
+
+## ▶️ Running
+
+Run these commands from the root folder of the repository, with the virtual environment active.
+
+All tests:
+```bash
+python -m pytest tests/
+```
+
+All tests, listing each one by name:
+```bash
+python -m pytest tests/ -v
+```
+
+A single file:
+```bash
+python -m pytest tests/test_cli.py
+```
+
+Only the tests whose name contains a given word:
+```bash
+python -m pytest tests/ -k entropy
+```
+
+> **Note**: Use `python -m pytest` instead of `pytest` alone. It adds the root folder to the Python path, so the tests find the project code without installing the package.
+
+## 📋 Reading the Result
+
+- **`passed`**: everything works as expected.
+- **`failed`**: `pytest` shows the test name, the line that failed, and the expected and obtained values. Fix the cause and run the tests again.
+
+The same tests run automatically in GitHub Actions on every push and pull request to `main`, with Python 3.8, 3.10, and 3.12.
+
+## 🚦 Exit Codes
+
+Scripts that call the generator can detect failures through its exit code:
+
+| Exit code | Meaning | Example |
+|-----------|---------|---------|
+| `0` | Password generated | `--mode 15` |
+| `1` | Password generation failed validation | `--length 5`, or all character types disabled |
+| `2` | Invalid command-line argument | `--mode 21`, `--length abc` |
+
+Example in a shell script:
+```bash
+if python3 entropy_password_generator/password_generator.py --length 5; then
+  echo "Password generated."
+else
+  echo "Password generation failed."
+fi
 ```
 
 ---

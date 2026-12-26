@@ -7,6 +7,21 @@ All notable changes to the EntroPy Password Generator project are documented in 
 
 ---
 
+## [0.6.6] - 2026-12-26
+
+### Added
+- Added the `tests/` folder with an automated `pytest` suite covering `generate_password()`, all 20 modes, the command line, exit codes, and version consistency.
+- Added a test step to the CI workflow (`python-app.yml`), so the suite runs on Python 3.8, 3.10, and 3.12 for every push and pull request to `main`.
+- Added the "Running the Tests" section to `README.md`, including a table of exit codes.
+
+### Fixed
+- The command line now exits with code `1` when password generation fails validation (e.g., `--length 5`, or all character types disabled). Previously it printed `Error: ...` but exited with code `0`, so calling scripts could not detect the failure. Contributed by Mario Belmonte in [#2](https://github.com/gerivanc/entropy-password-generator/pull/2).
+- Aligned the version number across the project. Version `0.6.5` had been declared only in `README.md` and `CHANGELOG.md`, while the code, `pyproject.toml`, and `RELEASE.md` still declared `0.6.4`.
+
+### Changed
+- Updated the project version to `0.6.6` in all files that declare it, and added it to `PASSWORDENTROPYCALCULATION.md`.
+- Updated the testing instructions in `CONTRIBUTING.md` to refer to the new test suite.
+
 ## [0.6.5] - 2026-09-14
 
 ### Fixed

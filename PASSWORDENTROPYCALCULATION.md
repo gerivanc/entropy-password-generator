@@ -1,6 +1,8 @@
 # Password Entropy Calculation
 ![Badge: Entropy Compliant](https://img.shields.io/badge/Entropy%20Compliant-Proton%C2%A9%20%26%20NIST-brightgreen)
 
+**Project version:** v0.6.6
+
 ---
 
 ## 🔍 Overview 
