@@ -15,7 +15,7 @@ DECLARATIONS = [
     ("entropy_password_generator/password_generator.py",
      r"^Version: ([\d.]+)$"),
     ("entropy_password_generator/password_generator.py",
-     r'"Version: ([\d.]+)\\n"'),
+     r'^VERSION = "([\d.]+)"'),
     ("README.md", r"^# .*\(v([\d.]+)\)"),
     ("RELEASE.md", r"^# Release to .* v([\d.]+)"),
     ("CHANGELOG.md", r"^## \[([\d.]+)\]"),

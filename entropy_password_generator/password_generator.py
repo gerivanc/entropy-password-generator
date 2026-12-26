@@ -35,6 +35,8 @@ import string
 import math
 import argparse
 
+VERSION = "0.6.6"
+
 # Character sets
 SPECIAL_CHARS = '!@#$%^&*()_+-=[]{}|;:,.<>?~`\\'
 UPPERCASE_LETTERS = string.ascii_uppercase  # A-Z
@@ -110,7 +112,7 @@ def print_header():
         "generator/blob/main/CHANGELOG.md\n"
         "Issue Report: https://github.com/gerivanc/entropy-password-"
         "generator/blob/main/.github/ISSUE_TEMPLATE/issue_template.md\n"
-        "Version: 0.6.6\n"
+        f"Version: {VERSION}\n"
         "----------------------------------------\n"
     )
     print(header)
@@ -248,6 +250,9 @@ def main():
     parser = argparse.ArgumentParser(
         description="EntroPy Password Generator: A secure and customizable "
                     "password generator."
+    )
+    parser.add_argument(
+        "--version", action="version", version=f"%(prog)s {VERSION}"
     )
     parser.add_argument(
         "--mode", type=int, choices=range(1, 21),

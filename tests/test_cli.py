@@ -4,6 +4,7 @@ import sys
 
 import pytest
 
+from entropy_password_generator import __version__
 from entropy_password_generator.password_generator import MODES, main
 
 
@@ -83,3 +84,14 @@ def test_low_entropy_warns_but_succeeds(monkeypatch, capsys):
     )
     assert code == 0
     assert "Warning: Password entropy (74.31 bits)" in out
+
+
+def test_version_option(monkeypatch, capsys):
+    code, out, _ = run_main(monkeypatch, capsys, "--version")
+    assert code == 0
+    assert out.strip().endswith(__version__)
+
+
+def test_header_shows_version(monkeypatch, capsys):
+    _, out, _ = run_main(monkeypatch, capsys)
+    assert f"Version: {__version__}\n" in out

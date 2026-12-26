@@ -13,14 +13,19 @@ All notable changes to the EntroPy Password Generator project are documented in 
 - Added the `tests/` folder with an automated `pytest` suite covering `generate_password()`, all 20 modes, the command line, exit codes, and version consistency.
 - Added a test step to the CI workflow (`python-app.yml`), so the suite runs on Python 3.8, 3.10, and 3.12 for every push and pull request to `main`.
 - Added the "Running the Tests" section to `README.md`, including a table of exit codes.
+- Added the `--version` option to the command line, already referenced in `SECURITY.md` and the issue templates but not implemented.
 
 ### Fixed
 - The command line now exits with code `1` when password generation fails validation (e.g., `--length 5`, or all character types disabled). Previously it printed `Error: ...` but exited with code `0`, so calling scripts could not detect the failure. Contributed by Mario Belmonte in [#2](https://github.com/gerivanc/entropy-password-generator/pull/2).
 - Aligned the version number across the project. Version `0.6.5` had been declared only in `README.md` and `CHANGELOG.md`, while the code, `pyproject.toml`, and `RELEASE.md` still declared `0.6.4`.
+- Corrected entropy values in `PASSWORDENTROPYCALCULATION.md`: the Mode 20 example (`832.87` → `811.50` bits), the Wi-Fi example (`98.57` → `97.62` bits, with the missing `--with-ambiguous` option), and Mode 11 in the mobile comparison table (`97.62` → `95.10` bits).
 
 ### Changed
 - Updated the project version to `0.6.6` in all files that declare it, and added it to `PASSWORDENTROPYCALCULATION.md`.
 - Updated the testing instructions in `CONTRIBUTING.md` to refer to the new test suite.
+
+### Removed
+- Removed the unused `toml` dependency from `pyproject.toml`. The project uses only the Python standard library.
 
 ## [0.6.5] - 2026-09-14
 

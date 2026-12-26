@@ -125,6 +125,7 @@ The table below summarizes the 20 password generation modes, ordered by increasi
 - `--no-digits`: Exclude digits. Ignored if `--mode` is specified.
 - `--no-special`: Exclude special characters. Ignored if `--mode` is specified.
 - `--with-ambiguous`: Include ambiguous characters. Ignored if `--mode` is specified.
+- `--version`: Show the installed version and exit.
 
 ---
 
