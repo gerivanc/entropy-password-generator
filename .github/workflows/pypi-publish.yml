@@ -9,8 +9,8 @@ permissions:
   contents: read
 
 jobs:
-  publish-test-pypi:
-    runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-24.04
 
     steps:
     - uses: actions/checkout@v4
@@ -23,24 +23,36 @@ jobs:
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        pip install hatchling build twine
+        pip install build twine
 
     - name: Build package
       run: |
         python -m build
+        twine check dist/*
 
-    - name: Debug Test PyPI Token
-      run: |
-        if [ -z "$TWINE_PASSWORD" ]; then
-          echo "ERROR: TWINE_PASSWORD is not set or empty"
-          exit 1
-        fi
-      env:
-        TWINE_PASSWORD: ${{ secrets.TEST_PYPI_TOKEN }}
+    - name: Store the package
+      uses: actions/upload-artifact@v4
+      with:
+        name: dist
+        path: dist/
+
+  publish-test-pypi:
+    needs: build
+    runs-on: ubuntu-24.04
+    # Trusted Publishing: Test PyPI identifies this workflow and environment,
+    # so no API token is stored in the repository.
+    environment: testpypi
+    permissions:
+      id-token: write
+
+    steps:
+    - name: Download the package
+      uses: actions/download-artifact@v4
+      with:
+        name: dist
+        path: dist/
 
     - name: Publish to Test PyPI
-      run: |
-        twine upload --repository testpypi dist/*
-      env:
-        TWINE_USERNAME: __token__
-        TWINE_PASSWORD: ${{ secrets.TEST_PYPI_TOKEN }}
+      uses: pypa/gh-action-pypi-publish@release/v1
+      with:
+        repository-url: https://test.pypi.org/legacy/
