@@ -16,7 +16,7 @@ All notable changes to the EntroPy Password Generator project are documented in 
 - Added the `--version` option to the command line, already referenced in `SECURITY.md` and the issue templates but not implemented.
 
 ### Fixed
-- The command line now exits with code `1` when password generation fails validation (e.g., `--length 5`, or all character types disabled). Previously it printed `Error: ...` but exited with code `0`, so calling scripts could not detect the failure. Contributed by Mario Belmonte in [#2](https://github.com/gerivanc/entropy-password-generator/pull/2).
+- The command line now exits with code `1` when password generation fails validation (e.g., `--length 5`, or all character types disabled). Previously it printed `Error: ...` but exited with code `0`, so calling scripts could not detect the failure. Contributed by Mario Belmonte in [a3dadfd](https://github.com/gerivanc/entropy-password-generator/commit/a3dadfd5fd8e840f5b855f71e81def3631ae6a27).
 - Aligned the version number across the project. Version `0.6.5` had been declared only in `README.md` and `CHANGELOG.md`, while the code, `pyproject.toml`, and `RELEASE.md` still declared `0.6.4`.
 - Corrected entropy values in `PASSWORDENTROPYCALCULATION.md`: the Mode 20 example (`832.87` → `811.50` bits), the Wi-Fi example (`98.57` → `97.62` bits, with the missing `--with-ambiguous` option), and Mode 11 in the mobile comparison table (`97.62` → `95.10` bits).
 

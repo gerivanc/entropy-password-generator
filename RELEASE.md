@@ -22,7 +22,7 @@ The **EntroPy Password Generator** v0.6.6 is now available on [Test PyPI](https:
 ---
 
 # ✨ What's New
-- **Exit code on failure:** the command line now exits with code `1` when validation fails (e.g., `--length 5`, or all character types disabled), so scripts can detect the error. Successful runs still exit with `0`. Contributed by Mario Belmonte in [#2](https://github.com/gerivanc/entropy-password-generator/pull/2).
+- **Exit code on failure:** the command line now exits with code `1` when validation fails (e.g., `--length 5`, or all character types disabled), so scripts can detect the error. Successful runs still exit with `0`. Contributed by Mario Belmonte in [a3dadfd](https://github.com/gerivanc/entropy-password-generator/commit/a3dadfd5fd8e840f5b855f71e81def3631ae6a27).
 - **Automated tests:** new `tests/` folder, run by GitHub Actions on Python 3.8, 3.10, and 3.12. See "Running the Tests" in [README.md](https://github.com/gerivanc/entropy-password-generator/blob/main/README.md#-running-the-tests).
 - **`--version` option:** `entropy-password-generator --version` now shows the installed version.
 - **No external dependencies:** removed the unused `toml` requirement.
