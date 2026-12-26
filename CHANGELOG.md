@@ -23,6 +23,7 @@ All notable changes to the EntroPy Password Generator project are documented in 
 ### Changed
 - Updated the project version to `0.6.6` in all files that declare it, and added it to `PASSWORDENTROPYCALCULATION.md`.
 - Updated the testing instructions in `CONTRIBUTING.md` to refer to the new test suite.
+- Pinned the CI workflow to `ubuntu-24.04`, because the current `ubuntu-latest` image no longer provides Python 3.8.
 
 ### Removed
 - Removed the unused `toml` dependency from `pyproject.toml`. The project uses only the Python standard library.
